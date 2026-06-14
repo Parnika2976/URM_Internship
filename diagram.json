@@ -1,0 +1,83 @@
+{
+  "version": 1,
+  "author": "SIH_URM",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": -96, "left": 43.24, "attrs": {} },
+    { "type": "wokwi-relay-module", "id": "relay1", "top": 163.4, "left": 28.8, "attrs": {} },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn1",
+      "top": 111.8,
+      "left": -86.4,
+      "attrs": { "color": "red", "xray": "1", "bounce": "1", "key": "c" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn2",
+      "top": 111.8,
+      "left": 201.6,
+      "attrs": { "color": "grey", "xray": "1", "bounce": "1", "key": "m" }
+    },
+    { "type": "wokwi-mpu6050", "id": "imu1", "top": -159.38, "left": 223.12, "attrs": {} },
+    {
+      "type": "wokwi-hx711",
+      "id": "cell1",
+      "top": -179.8,
+      "left": -208.6,
+      "attrs": { "type": "5kg" }
+    },
+    {
+      "type": "wokwi-buzzer",
+      "id": "bz1",
+      "top": 261.6,
+      "left": 78.6,
+      "attrs": { "volume": "0.1" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn3",
+      "top": 35,
+      "left": 211.2,
+      "attrs": { "color": "green", "xray": "1" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn4",
+      "top": -32.2,
+      "left": -105.6,
+      "attrs": { "color": "yellow", "xray": "1" }
+    }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "imu1:VCC", "esp:3V3", "red", [ "v-38.4", "h-278.32", "v115.2", "h9.6" ] ],
+    [ "cell1:VCC", "esp:3V3", "red", [ "h-19.2", "v38.4" ] ],
+    [ "relay1:VCC", "esp:3V3", "red", [ "h-259.2", "v-249.6", "h249.6" ] ],
+    [ "esp:GND.1", "cell1:GND", "black", [ "h-287.85", "v-211.2" ] ],
+    [ "imu1:GND", "esp:GND.1", "black", [ "v-19.2", "h-297.52", "v230.4" ] ],
+    [ "relay1:GND", "esp:GND.1", "black", [ "h-220.8", "v-134.8" ] ],
+    [ "bz1:1", "esp:GND.1", "black", [ "v-9.6", "h-268.8", "v-278.4" ] ],
+    [ "esp:18", "cell1:DT", "green", [ "h201.6", "v-201.6", "h-595.2", "v57.6" ] ],
+    [ "esp:19", "cell1:SCK", "green", [ "h211.2", "v-201.6", "h-624", "v67.2" ] ],
+    [ "esp:21", "imu1:SDA", "green", [ "h57.6", "v-144", "h67.2" ] ],
+    [ "esp:22", "imu1:SCL", "green", [ "h48", "v-134.4", "h86.4" ] ],
+    [ "esp:27", "relay1:IN", "green", [ "h-307.05", "v192", "h9.6" ] ],
+    [ "esp:32", "btn1:1.r", "green", [ "h-47.85", "v124.8" ] ],
+    [ "esp:33", "btn2:1.r", "green", [ "h-28.65", "v144", "h144", "v57.6", "h134.4", "v-76.8" ] ],
+    [ "esp:GND.1", "btn1:2.l", "black", [ "h-163.05", "v86.4", "h28.8" ] ],
+    [ "esp:GND.1", "btn2:2.l", "black", [ "h-9.45", "v76.8", "h134.4", "v19.2" ] ],
+    [ "esp:26", "btn3:1.l", "green", [ "h-38.25", "v134.4", "h172.8", "v-96" ] ],
+    [
+      "esp:GND.1",
+      "btn3:2.r",
+      "black",
+      [ "h-19.05", "v67.2", "h144", "v-96", "h134.4", "v28.8" ]
+    ],
+    [ "esp:14", "bz1:2", "red", [ "h-326.25", "v326.4", "h403.2" ] ],
+    [ "btn4:1.r", "esp:25", "green", [ "v0", "h9.8", "v28.8" ] ],
+    [ "esp:GND.1", "btn4:2.l", "black", [ "h-182.25", "v-57.6" ] ]
+  ],
+  "dependencies": {}
+}
