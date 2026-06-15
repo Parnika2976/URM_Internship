@@ -37,9 +37,6 @@ void setup() {
 
   // HX711 Load Cell Configuration
   scale.begin(DT, SCK);
-  scale.set_scale(calibration_factor);
-  scale.set_offset(0);
-
   // MPU6050 Accelerometer/Gyroscope Initialization
   Wire.begin();
   mpu.initialize();
@@ -147,13 +144,22 @@ void loop() {
   }
 
   // -------- HARDWARE WEIGHT SAMPLING TOGGLE BUTTON --------
-  if (digitalRead(weightCheckPin) == LOW) {
-    float weight = getWeight();
-    Serial.print("Local Manual Weight Verification: ");
-    Serial.print(weight, 2);
-    Serial.println(" kg");
-    delay(300); // Input push debounce validation delay
-  }
+if (digitalRead(weightCheckPin) == LOW) {
+
+  long raw = scale.read();
+
+  float weight = raw / 420.0;
+
+  Serial.print("RAW = ");
+  Serial.print(raw);
+
+  Serial.print("   Weight = ");
+  Serial.print(weight, 2);
+
+  Serial.println(" kg");
+
+  delay(300);
+}
 
   // -------- TIMED CLOUD SYNCHRONIZATION EVENT LOGGING (15s Loop Guard) --------
   if (millis() - lastUpdate > 15000) {
@@ -174,18 +180,24 @@ void loop() {
 // -------------------- CORE PROCESSING FUNCTIONS --------------------
 
 float getWeight() {
+
   if (scale.is_ready()) {
-    return scale.get_units();
-  } else {
-    return 0.0;
+
+    long raw = scale.read();
+
+    float weight = raw / 420.0;
+
+    return weight;
   }
+
+  return -1;
 }
 
 void sendToCloud(int statusFlag, float weight, int cBox, int magnet, float tilt, int confidence) {
   if (WiFi.status() == WL_CONNECTED) {
     HTTPClient http;
 
-    // 🔑 FIXED: Added the exact "/update?api_key=" link parameters needed by ThingSpeak
+    // FIXED: Added the exact "/update?api_key=" link parameters needed by ThingSpeak
     String url = "http://api.thingspeak.com/update?api_key=" + apiKey;
     url += "&field1=" + String(statusFlag);
     url += "&field2=" + String(weight, 2);
